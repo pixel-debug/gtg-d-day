@@ -37,7 +37,9 @@ export function createCsv(records: ExportRecord[], key: Buffer): string {
   });
   return (
     '\uFEFF' +
-    ['Nome;Vai ao churrasco;Sócio da ADC;CPF;Preferência alimentar', ...rows].join('\r\n') +
+    ['Nome;Vai ao churrasco;Sócio do Clube de Campo;CPF;Preferência alimentar', ...rows].join(
+      '\r\n',
+    ) +
     '\r\n'
   );
 }

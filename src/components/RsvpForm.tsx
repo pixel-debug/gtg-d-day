@@ -82,7 +82,7 @@ export function RsvpForm() {
       return;
     }
     if (needsCpf && !cpf.trim() && !hasStoredCpf) {
-      setError('Informe seu CPF para a identificação na entrada da ADC.');
+      setError('Informe seu CPF para a identificação na entrada do Clube de Campo.');
       return;
     }
     const parsed = rsvpInputSchema.safeParse({
@@ -126,7 +126,7 @@ export function RsvpForm() {
           <span>DEZ</span>
         </div>
         <p>
-          Churrasco da GTG<strong>13h às 17h · ADCEmbraer</strong>
+          Churrasco da GTG<strong>13h às 17h · Clube de Campo Embraer</strong>
         </p>
         <FlameMark />
       </div>
@@ -221,7 +221,7 @@ export function RsvpForm() {
             {attending === true && (
               <fieldset className="question">
                 <legend>
-                  Você é sócio da ADC? <span>*</span>
+                  Você é sócio do Clube de Campo? <span>*</span>
                 </legend>
                 <div className="choice-row membership">
                   <label className={`choice ${adcMember === true ? 'selected' : ''}`}>
@@ -326,7 +326,7 @@ export function RsvpForm() {
                 <p className="field-help" id="cpf-help">
                   {hasStoredCpf
                     ? 'Por segurança, não exibimos o CPF salvo. Preencha somente para substituí-lo.'
-                    : 'Só para identificar os não sócios na entrada da ADC. Nada de consulta ao churrascômetro.'}
+                    : 'Só para identificar os não sócios na entrada do Clube de Campo. Nada de consulta ao churrascômetro.'}
                 </p>
               </div>
             )}

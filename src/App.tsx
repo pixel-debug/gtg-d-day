@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { RsvpForm } from './components/RsvpForm.tsx';
 
-const mapsQuery = encodeURIComponent('ADC Embraer');
+const mapsQuery = encodeURIComponent('Clube de Campo Embraer');
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
 
 export default function App() {
@@ -128,7 +128,7 @@ export default function App() {
                 <article className="detail-card">
                   <MapPin size={20} />
                   <span>ONDE</span>
-                  <h3>ADCEmbraer</h3>
+                  <h3>Clube de Campo Embraer</h3>
                   <a href="#local">
                     Ver como chegar <ArrowUpRight size={13} />
                   </a>
@@ -149,7 +149,7 @@ export default function App() {
                 <div>
                   <span className="eyebrow">TODOS OS CAMINHOS LEVAM À BRASA</span>
                   <h2 id="location-title">
-                    Nos vemos na ADC<span>.</span>
+                    Nos vemos no Clube de Campo<span>.</span>
                   </h2>
                 </div>
                 <MapPin className="section-icon" size={24} />
@@ -157,7 +157,7 @@ export default function App() {
               <div className="map-card">
                 {showMap ? (
                   <iframe
-                    title="Busca por ADC Embraer no Google Maps"
+                    title="Busca por Clube de Campo Embraer no Google Maps"
                     src={`https://maps.google.com/maps?q=${mapsQuery}&output=embed`}
                     loading="lazy"
                     referrerPolicy="no-referrer"
@@ -168,7 +168,7 @@ export default function App() {
                     <div className="map-pin">
                       <MapPin size={30} />
                     </div>
-                    <strong>ADCEmbraer</strong>
+                    <strong>Clube de Campo Embraer</strong>
                     <p>O próximo destino do time.</p>
                     <button className="secondary-button" onClick={() => setShowMap(true)}>
                       Carregar mapa <ArrowUpRight size={15} />
@@ -178,7 +178,7 @@ export default function App() {
                 )}
                 <div className="map-footer">
                   <div>
-                    <strong>ADCEmbraer</strong>
+                    <strong>Clube de Campo Embraer</strong>
                     <span>Mapa por busca do nome. Confira a unidade antes de sair.</span>
                   </div>
                   <a href={mapsUrl} target="_blank" rel="noreferrer">

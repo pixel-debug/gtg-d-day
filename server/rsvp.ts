@@ -46,7 +46,8 @@ export async function saveRsvp(
         ? encryptCpf(input.cpf, key, participantId)
         : (current?.cpfEncrypted ?? null)
       : null;
-    if (needsCpf && !cpfEncrypted) throw new InputError('Informe o CPF para identificação na ADC.');
+    if (needsCpf && !cpfEncrypted)
+      throw new InputError('Informe o CPF para identificação no Clube de Campo.');
     return {
       name: input.name,
       attending: input.attending,

@@ -52,14 +52,14 @@ export const rsvpInputSchema = z
       context.addIssue({
         code: 'custom',
         path: ['adcMember'],
-        message: 'Informe se é sócio da ADC.',
+        message: 'Informe se é sócio do Clube de Campo.',
       });
     }
     if (!value.attending && value.adcMember !== null) {
       context.addIssue({
         code: 'custom',
         path: ['adcMember'],
-        message: 'Vínculo com a ADC não é necessário para quem não vai.',
+        message: 'Vínculo com o Clube de Campo não é necessário para quem não vai.',
       });
     }
     if (value.cpf !== undefined && (!value.attending || value.adcMember !== false)) {

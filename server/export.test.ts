@@ -28,7 +28,11 @@ test('CSV decrypts non-member CPF, escapes names and omits internal fields', () 
     ],
     key,
   );
-  assert.ok(csv.startsWith('\uFEFFNome;'));
+  assert.ok(
+    csv.startsWith(
+      '\uFEFFNome;Vai ao churrasco;Sócio do Clube de Campo;CPF;Preferência alimentar\r\n',
+    ),
+  );
   assert.ok(csv.includes('"Pessoa ""Teste""; Exemplo";"Sim";"Não";"01234567890";""\r\n'));
   assert.ok(csv.includes('"Sócia Teste";"Sim";"Sim";""'));
   assert.ok(csv.includes('"Ausente Teste";"Não";"";""'));
