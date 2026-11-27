@@ -397,7 +397,7 @@ h2 {
   stroke-width: 1.7;
 }
 .detail-card > span {
-  font-size: 8px;
+  font-size: 10.4px;
   font-weight: 600;
   letter-spacing: 1.2px;
   color: var(--muted);
@@ -410,7 +410,7 @@ h2 {
 }
 .detail-card p,
 .detail-card a {
-  font-size: 10px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 7px;
 }
@@ -530,7 +530,7 @@ h2 {
 }
 .map-footer span {
   display: block;
-  font-size: 9px;
+  font-size: 11.7px;
   color: var(--muted);
   margin-top: 5px;
   line-height: 1.6;
@@ -561,7 +561,7 @@ h2 {
   margin-top: 3px;
 }
 .reminders p {
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.9;
   color: var(--muted);
 }
@@ -593,7 +593,7 @@ h2 {
 }
 .panel-subtitle {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 14.3px;
 }
 .mini-ticket {
   display: flex;
@@ -625,14 +625,14 @@ h2 {
   font-weight: 700;
 }
 .mini-ticket p {
-  font-size: 11px;
+  font-size: 14.3px;
   font-weight: 600;
   line-height: 1.8;
   flex: 1;
 }
 .mini-ticket p strong {
   display: block;
-  font-size: 9px;
+  font-size: 11.7px;
   color: var(--muted);
   font-weight: 400;
 }
@@ -654,6 +654,10 @@ h2 {
   font-weight: 600;
   display: block;
   margin-bottom: 10px;
+}
+.field-label[for='name'],
+.attendance-question legend {
+  font-size: 14.3px;
 }
 .field-label > span,
 .question legend > span {
@@ -731,6 +735,12 @@ input:not([type='radio']):focus {
   margin-top: 5px;
   color: var(--muted);
 }
+.attendance-question .choice strong {
+  font-size: 14.3px;
+}
+.attendance-question .choice small {
+  font-size: 11.7px;
+}
 .choice > svg {
   visibility: hidden;
   flex-shrink: 0;
@@ -772,7 +782,7 @@ input:not([type='radio']):focus {
   background: #1b438c;
 }
 .save-note {
-  font-size: 9px;
+  font-size: 11.7px;
   color: var(--muted);
   text-align: center;
   margin-top: 10px;
@@ -792,12 +802,12 @@ input:not([type='radio']):focus {
   margin-top: 2px;
 }
 .privacy-note p {
-  font-size: 9px;
+  font-size: 11.7px;
   line-height: 1.8;
 }
 .panel-quote {
   font-family: var(--heading);
-  font-size: 12px;
+  font-size: 15.6px;
   color: #757f6c;
   line-height: 1.8;
   margin-top: 23px;
@@ -865,7 +875,7 @@ input:not([type='radio']):focus {
   padding: 28px 0 34px;
 }
 .closing > span {
-  font-size: 8px;
+  font-size: 10.4px;
   letter-spacing: 1.6px;
   color: var(--muted);
 }
@@ -1021,8 +1031,18 @@ footer > span:last-child span {
   .save-note {
     font-size: 11px;
   }
+  .field-label[for='name'],
+  .attendance-question legend,
+  .attendance-question .choice strong {
+    font-size: 16.9px;
+  }
+  .attendance-question .choice small,
+  .privacy-note p,
+  .save-note {
+    font-size: 14.3px;
+  }
   .panel-subtitle {
-    font-size: 12px;
+    font-size: 15.6px;
   }
   input:not([type='radio']) {
     font-size: 16px;
@@ -1172,11 +1192,11 @@ footer > span:last-child span {
   }
   .detail-card p,
   .detail-card a {
-    font-size: 9px;
+    font-size: 11.7px;
     line-height: 1.5;
   }
   .detail-card > span {
-    font-size: 7px;
+    font-size: 9.1px;
   }
   .meeting-note {
     padding: 14px;
@@ -1192,7 +1212,7 @@ footer > span:last-child span {
     font-size: 9px;
   }
   .map-footer span {
-    font-size: 8px;
+    font-size: 10.4px;
     max-width: 195px;
   }
   .reminders {
@@ -1200,7 +1220,7 @@ footer > span:last-child span {
     grid-template-columns: 1fr;
   }
   .reminders p {
-    font-size: 11px;
+    font-size: 14.3px;
   }
   .rsvp-panel {
     padding: 22px 16px;
@@ -1214,6 +1234,12 @@ footer > span:last-child span {
   }
   .choice small {
     font-size: 10px;
+  }
+  .attendance-question .choice strong {
+    font-size: 15.6px;
+  }
+  .attendance-question .choice small {
+    font-size: 13px;
   }
   .closing p {
     font-size: 17px;

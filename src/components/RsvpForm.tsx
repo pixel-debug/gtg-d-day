@@ -174,7 +174,7 @@ export function RsvpForm() {
               onChange={(event) => setName(event.target.value)}
             />
 
-            <fieldset className="question">
+            <fieldset className="question attendance-question">
               <legend>
                 Vai colar no churrasco? <span>*</span>
               </legend>
