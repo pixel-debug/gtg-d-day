@@ -1,5 +1,5 @@
 import { rsvpInputSchema, type DietaryPreference, type SavedRsvp } from '../shared/rsvp.ts';
-import { encryptCpf } from './crypto.ts';
+import { decryptPhone, encryptCpf, encryptPhone, phoneFingerprint } from './crypto.ts';
 
 export interface RsvpRecord {
   name: string;
@@ -7,6 +7,8 @@ export interface RsvpRecord {
   adcMember: boolean | null;
   dietaryPreference: DietaryPreference | null;
   cpfEncrypted: string | null;
+  phoneEncrypted: string | null;
+  phoneHash: string | null;
 }
 
 export interface RsvpStore {
@@ -20,13 +22,38 @@ export interface RsvpStore {
 
 export class InputError extends Error {}
 
-export function publicRsvp(record: RsvpRecord): SavedRsvp {
+export class DuplicateRsvpError extends Error {}
+
+function normalizeName(name: string): string {
+  return name.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim().replace(/\s+/gu, ' ');
+}
+
+export function assertRsvpAvailable(
+  record: Pick<RsvpRecord, 'name' | 'phoneHash'>,
+  current: Pick<RsvpRecord, 'name' | 'phoneHash'> | null,
+  others: Iterable<Pick<RsvpRecord, 'name' | 'phoneHash'>>,
+): void {
+  const normalized = normalizeName(record.name);
+  const checkName = !current || normalized !== normalizeName(current.name);
+  const checkPhone = record.phoneHash !== null && record.phoneHash !== current?.phoneHash;
+  for (const other of others) {
+    if (
+      (checkName && normalized === normalizeName(other.name)) ||
+      (checkPhone && record.phoneHash === other.phoneHash)
+    ) {
+      throw new DuplicateRsvpError();
+    }
+  }
+}
+
+export function publicRsvp(record: RsvpRecord, key: Buffer, participantId: string): SavedRsvp {
   return {
     name: record.name,
     attending: record.attending,
     adcMember: record.adcMember,
     dietaryPreference: record.dietaryPreference,
     cpfStored: record.cpfEncrypted !== null,
+    phone: record.phoneEncrypted ? decryptPhone(record.phoneEncrypted, key, participantId) : null,
   };
 }
 
@@ -48,6 +75,19 @@ export async function saveRsvp(
       : null;
     if (needsCpf && !cpfEncrypted)
       throw new InputError('Informe o CPF para identificação no Clube de Campo.');
+    const phoneEncrypted = needsCpf
+      ? input.phone
+        ? encryptPhone(input.phone, key, participantId)
+        : (current?.phoneEncrypted ?? null)
+      : null;
+    const phoneHash = needsCpf
+      ? input.phone
+        ? phoneFingerprint(input.phone, key)
+        : (current?.phoneHash ?? null)
+      : null;
+    if (needsCpf && (!phoneEncrypted || !phoneHash)) {
+      throw new InputError('Informe o telefone com DDD.');
+    }
     return {
       name: input.name,
       attending: input.attending,
@@ -58,7 +98,9 @@ export async function saveRsvp(
           : input.dietaryPreference
         : null,
       cpfEncrypted,
+      phoneEncrypted,
+      phoneHash,
     };
   });
-  return publicRsvp(record);
+  return publicRsvp(record, key, participantId);
 }

@@ -1,5 +1,7 @@
 import { meSchema, savedRsvpSchema, type RsvpInput, type SavedRsvp } from '../../shared/rsvp.ts';
 
+export class DuplicateRsvpError extends Error {}
+
 async function request(path: string, options?: RequestInit): Promise<unknown> {
   let response: Response;
   try {
@@ -10,6 +12,7 @@ async function request(path: string, options?: RequestInit): Promise<unknown> {
   if (!response.ok) {
     if (response.status === 429)
       throw new Error('Uma pausa na brasa. Tente novamente em um minuto.');
+    if (response.status === 409) throw new DuplicateRsvpError();
     if (response.status === 422)
       throw new Error(
         'Confira o nome, a resposta, a preferência alimentar e o CPF antes de enviar.',

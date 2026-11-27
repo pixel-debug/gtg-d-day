@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   ArrowRight,
   Check,
@@ -10,7 +10,7 @@ import {
   Users,
 } from 'lucide-react';
 import { rsvpInputSchema, type DietaryPreference, type SavedRsvp } from '../../shared/rsvp.ts';
-import { getRsvp, saveRsvp } from '../services/rsvp-api.ts';
+import { DuplicateRsvpError, getRsvp, saveRsvp } from '../services/rsvp-api.ts';
 
 const dietaryOptions = [
   {
@@ -30,12 +30,21 @@ const dietaryOptions = [
   },
 ] as const;
 
+function formatPhone(value: string): string {
+  const digits = value.replace(/\D/g, '').slice(0, 11);
+  if (digits.length <= 2) return digits;
+  const number = digits.slice(2);
+  const split = number.length > 8 ? 5 : 4;
+  return `(${digits.slice(0, 2)}) ${number.slice(0, split)}${number.length > split ? `-${number.slice(split)}` : ''}`;
+}
+
 export function RsvpForm() {
   const [name, setName] = useState('');
   const [attending, setAttending] = useState<boolean | null>(null);
   const [adcMember, setAdcMember] = useState<boolean | null>(null);
   const [dietaryPreference, setDietaryPreference] = useState<DietaryPreference | null>(null);
   const [cpf, setCpf] = useState('');
+  const [phone, setPhone] = useState('');
   const [saved, setSaved] = useState<SavedRsvp | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -43,6 +52,7 @@ export function RsvpForm() {
   const [saving, setSaving] = useState(false);
   const [complete, setComplete] = useState(false);
   const [error, setError] = useState('');
+  const [duplicate, setDuplicate] = useState(false);
   const needsCpf = attending === true && adcMember === false;
   const hasStoredCpf = saved?.cpfStored === true;
 
@@ -60,6 +70,7 @@ export function RsvpForm() {
           setAttending(value.attending);
           setAdcMember(value.adcMember);
           setDietaryPreference(value.dietaryPreference);
+          setPhone(value.phone ? formatPhone(value.phone) : '');
           setComplete(true);
         }
       })
@@ -91,6 +102,7 @@ export function RsvpForm() {
       adcMember: attending ? adcMember : null,
       dietaryPreference: attending ? dietaryPreference : null,
       ...(needsCpf && cpf.trim() ? { cpf } : {}),
+      ...(needsCpf ? { phone } : {}),
     });
     if (!parsed.success) {
       setError(parsed.error.issues[0]?.message ?? 'Confira os dados informados.');
@@ -101,10 +113,12 @@ export function RsvpForm() {
       const value = await saveRsvp(parsed.data);
       setSaved(value);
       setName(value.name);
+      setPhone(value.phone ? formatPhone(value.phone) : '');
       setCpf('');
       setComplete(true);
     } catch (cause: unknown) {
-      setError(cause instanceof Error ? cause.message : 'Erro ao salvar sua resposta.');
+      if (cause instanceof DuplicateRsvpError) setDuplicate(true);
+      else setError(cause instanceof Error ? cause.message : 'Erro ao salvar sua resposta.');
     } finally {
       setSaving(false);
     }
@@ -206,6 +220,7 @@ export function RsvpForm() {
                       setAdcMember(null);
                       setDietaryPreference(null);
                       setCpf('');
+                      setPhone('');
                       setError('');
                     }}
                   />
@@ -232,6 +247,7 @@ export function RsvpForm() {
                       onChange={() => {
                         setAdcMember(true);
                         setCpf('');
+                        setPhone('');
                         setError('');
                       }}
                       required
@@ -300,6 +316,25 @@ export function RsvpForm() {
 
             {needsCpf && (
               <div className="cpf-field">
+                <label className="field-label" htmlFor="phone">
+                  Seu telefone com DDD <span>*</span>
+                </label>
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  autoComplete="tel-national"
+                  inputMode="tel"
+                  placeholder="(00) 00000-0000"
+                  maxLength={15}
+                  required
+                  value={phone}
+                  onChange={(event) => setPhone(formatPhone(event.target.value))}
+                />
+              </div>
+            )}
+            {needsCpf && (
+              <div className="cpf-field">
                 <label className="field-label" htmlFor="cpf">
                   Seu CPF {!hasStoredCpf && <span>*</span>}
                 </label>
@@ -326,7 +361,7 @@ export function RsvpForm() {
                 <p className="field-help" id="cpf-help">
                   {hasStoredCpf
                     ? 'Por segurança, não exibimos o CPF salvo. Preencha somente para substituí-lo.'
-                    : 'Só para identificar os não sócios na entrada do Clube de Campo. Nada de consulta ao churrascômetro.'}
+                    : 'Será preciso te associar ao Clube de Campo. Mas fica tranquilo! Nada de consulta ao churrascômetro.'}
                 </p>
               </div>
             )}
@@ -357,11 +392,14 @@ export function RsvpForm() {
           )}
         </div>
       )}
+      {duplicate && (
+        <DuplicateDialog hasSavedRsvp={saved !== null} onClose={() => setDuplicate(false)} />
+      )}
       <div className="privacy-note">
         <LockKeyhole size={16} />
         <p>
-          Seus dados não ficam públicos. CPF de não sócios é armazenado com criptografia para
-          organizar a entrada no evento.
+          Seus dados não ficam públicos. CPF e telefone de não sócios são armazenados com
+          criptografia para organizar a entrada no evento.
         </p>
       </div>
       <div className="panel-quote">
@@ -369,6 +407,52 @@ export function RsvpForm() {
         <br />é o do espeto na churrasqueira.”
       </div>
     </aside>
+  );
+}
+
+function DuplicateDialog({
+  hasSavedRsvp,
+  onClose,
+}: {
+  hasSavedRsvp: boolean;
+  onClose: () => void;
+}) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [showInstructions, setShowInstructions] = useState(false);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (dialog && !dialog.open) dialog.showModal();
+  }, []);
+
+  return (
+    <dialog
+      className="duplicate-dialog"
+      ref={dialogRef}
+      onClose={onClose}
+      aria-labelledby="duplicate-title"
+    >
+      <h3 id="duplicate-title">Opa, essa brasa já acendeu!</h3>
+      {showInstructions ? (
+        <p>Para atualizar, volte ao navegador onde respondeu ou fale com a organização.</p>
+      ) : (
+        <p>Esse nome ou telefone já apareceu na lista. Quer atualizar sua resposta?</p>
+      )}
+      <div className="dialog-actions">
+        {!showInstructions && (
+          <button
+            className="secondary-button"
+            type="button"
+            onClick={() => (hasSavedRsvp ? onClose() : setShowInstructions(true))}
+          >
+            Quero atualizar
+          </button>
+        )}
+        <button className="secondary-button" type="button" onClick={onClose}>
+          {showInstructions ? 'Entendi' : 'Agora não'}
+        </button>
+      </div>
+    </dialog>
   );
 }
 

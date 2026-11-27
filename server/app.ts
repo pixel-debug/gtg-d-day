@@ -2,9 +2,10 @@ import express, { type ErrorRequestHandler } from 'express';
 import rateLimit from 'express-rate-limit';
 import { createHash, randomBytes } from 'node:crypto';
 import { existsSync } from 'node:fs';
+import { isIP } from 'node:net';
 import { resolve } from 'node:path';
 import type { ServerConfig } from './config.ts';
-import { InputError, publicRsvp, saveRsvp, type RsvpStore } from './rsvp.ts';
+import { DuplicateRsvpError, InputError, publicRsvp, saveRsvp, type RsvpStore } from './rsvp.ts';
 
 export function createApp(
   store: RsvpStore,
@@ -31,6 +32,18 @@ export function createApp(
       message: { error: 'Uma pausa na brasa. Tente novamente em um minuto.' },
     }),
   );
+  app.all(['/api/cpf', '/api/cpfs'], (request, response) => {
+    const ip = request.ip;
+    console.warn(
+      JSON.stringify({
+        event: 'cpf_route_probe',
+        timestamp: new Date().toISOString(),
+        path: request.path,
+        ip: ip && isIP(ip) ? ip : null,
+      }),
+    );
+    response.status(404).json({ error: 'Vem não, cara pálida...' });
+  });
   app.use('/api', (request, response, next) => {
     const origin = request.get('origin');
     if (
@@ -76,7 +89,9 @@ export function createApp(
 
   app.get('/api/me', async (_request, response) => {
     const record = await store.get(response.locals.participantId);
-    response.json({ rsvp: record ? publicRsvp(record) : null });
+    response.json({
+      rsvp: record ? publicRsvp(record, config.encryptionKey, response.locals.participantId) : null,
+    });
   });
   app.put('/api/rsvp', async (request, response) => {
     if (!request.is('application/json')) {
@@ -97,7 +112,11 @@ export function createApp(
     app.get('/{*path}', (_request, response) => response.sendFile(indexFile));
   }
   const errorHandler: ErrorRequestHandler = (error: unknown, _request, response, _next) => {
-    if (error instanceof InputError) {
+    if (error instanceof DuplicateRsvpError) {
+      response.status(409).json({
+        error: 'Já existe uma resposta com esse nome ou telefone.',
+      });
+    } else if (error instanceof InputError) {
       response.status(422).json({ error: error.message });
     } else if (
       typeof error === 'object' &&

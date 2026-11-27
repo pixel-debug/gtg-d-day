@@ -4,12 +4,13 @@ import { mkdtemp, readFile, readdir, rmdir, unlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { encryptCpf } from './crypto.ts';
+import { encryptCpf, encryptPhone, phoneFingerprint } from './crypto.ts';
 import { createCsv, writeCsv, type ExportRecord } from './export.ts';
 
 const key = randomBytes(32);
 const participantId = 'export-fixture';
 const cpf = '01234567890';
+const phone = '11912345678';
 const record: ExportRecord = {
   participantId,
   name: 'Pessoa "Teste"; Exemplo',
@@ -17,6 +18,8 @@ const record: ExportRecord = {
   adcMember: false,
   dietaryPreference: null,
   cpfEncrypted: encryptCpf(cpf, key, participantId),
+  phoneEncrypted: encryptPhone(phone, key, participantId),
+  phoneHash: phoneFingerprint(phone, key),
 };
 
 test('CSV decrypts non-member CPF, escapes names and omits internal fields', () => {
@@ -30,16 +33,26 @@ test('CSV decrypts non-member CPF, escapes names and omits internal fields', () 
   );
   assert.ok(
     csv.startsWith(
-      '\uFEFFNome;Vai ao churrasco;Sócio do Clube de Campo;CPF;Preferência alimentar\r\n',
+      '\uFEFFNome;Vai ao churrasco;Sócio do Clube de Campo;Telefone;CPF;Preferência alimentar\r\n',
     ),
   );
-  assert.ok(csv.includes('"Pessoa ""Teste""; Exemplo";"Sim";"Não";"01234567890";""\r\n'));
+  assert.ok(
+    csv.includes('"Pessoa ""Teste""; Exemplo";"Sim";"Não";"11912345678";"01234567890";""\r\n'),
+  );
   assert.ok(csv.includes('"Sócia Teste";"Sim";"Sim";""'));
   assert.ok(csv.includes('"Ausente Teste";"Não";"";""'));
   assert.equal(csv.includes(participantId), false);
   assert.equal(csv.includes(record.cpfEncrypted!), false);
+  assert.equal(csv.includes(record.phoneEncrypted!), false);
+  assert.equal(csv.includes(record.phoneHash!), false);
   assert.throws(() => createCsv([record], randomBytes(32)));
   assert.throws(() => createCsv([{ ...record, cpfEncrypted: null }], key));
+  assert.throws(() => createCsv([{ ...record, phoneEncrypted: 'invalid' }], key));
+  assert.ok(
+    createCsv([{ ...record, phoneEncrypted: null, phoneHash: null }], key).includes(
+      '"";"01234567890"',
+    ),
+  );
 });
 
 test('CSV neutralizes formula-like names and quotes line breaks', () => {

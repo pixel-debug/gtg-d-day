@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { RsvpForm } from './components/RsvpForm.tsx';
 
-const mapsQuery = encodeURIComponent('Clube de Campo Embraer');
+const mapsQuery = encodeURIComponent('-23.2674167,-45.8361111');
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
 
 export default function App() {
@@ -154,37 +154,49 @@ export default function App() {
                 </div>
                 <MapPin className="section-icon" size={24} />
               </div>
-              <div className="map-card">
-                {showMap ? (
-                  <iframe
-                    title="Busca por Clube de Campo Embraer no Google Maps"
-                    src={`https://maps.google.com/maps?q=${mapsQuery}&output=embed`}
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                    allowFullScreen
-                  />
-                ) : (
-                  <div className="map-placeholder">
-                    <div className="map-pin">
-                      <MapPin size={30} />
+              <div className="map-layout">
+                <div className="map-card">
+                  {showMap ? (
+                    <iframe
+                      title="Localização do quiosque GTG no Google Maps"
+                      src={`https://maps.google.com/maps?q=${mapsQuery}&output=embed`}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      allowFullScreen
+                    />
+                  ) : (
+                    <div className="map-placeholder">
+                      <div className="map-pin">
+                        <MapPin size={30} />
+                      </div>
+                      <strong>Clube de Campo Embraer</strong>
+                      <p>O próximo destino do time.</p>
+                      <button className="secondary-button" onClick={() => setShowMap(true)}>
+                        Carregar mapa <ArrowUpRight size={15} />
+                      </button>
+                      <small>Ao carregar, você se conecta ao Google Maps.</small>
                     </div>
-                    <strong>Clube de Campo Embraer</strong>
-                    <p>O próximo destino do time.</p>
-                    <button className="secondary-button" onClick={() => setShowMap(true)}>
-                      Carregar mapa <ArrowUpRight size={15} />
-                    </button>
-                    <small>Ao carregar, você se conecta ao Google Maps.</small>
+                  )}
+                  <div className="map-footer">
+                    <div>
+                      <strong>Clube de Campo Embraer</strong>
+                      <span>Localização do quiosque GTG.</span>
+                    </div>
+                    <a href={mapsUrl} target="_blank" rel="noreferrer">
+                      Abrir no Maps <ArrowUpRight size={16} />
+                    </a>
                   </div>
-                )}
-                <div className="map-footer">
-                  <div>
-                    <strong>Clube de Campo Embraer</strong>
-                    <span>Mapa por busca do nome. Confira a unidade antes de sair.</span>
-                  </div>
-                  <a href={mapsUrl} target="_blank" rel="noreferrer">
-                    Abrir no Maps <ArrowUpRight size={16} />
-                  </a>
                 </div>
+                <figure className="kiosk-card">
+                  <img
+                    src="/quiosque-gtg.png"
+                    alt="Vista aérea do Clube de Campo com o caminho até o quiosque GTG marcado"
+                    width="768"
+                    height="768"
+                    loading="lazy"
+                  />
+                  <figcaption>Caminho até o quiosque GTG</figcaption>
+                </figure>
               </div>
             </section>
             <div className="reminders">

@@ -2,9 +2,9 @@ import { writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import pg from 'pg';
-import { dietaryPreferenceLabels, isValidCpf } from '../shared/rsvp.ts';
+import { dietaryPreferenceLabels, isValidCpf, isValidPhone } from '../shared/rsvp.ts';
 import { readConfig } from './config.ts';
-import { decryptCpf } from './crypto.ts';
+import { decryptCpf, decryptPhone } from './crypto.ts';
 import type { RsvpRecord } from './rsvp.ts';
 
 export interface ExportRecord extends RsvpRecord {
@@ -20,15 +20,21 @@ function csvCell(value: string): string {
 export function createCsv(records: ExportRecord[], key: Buffer): string {
   const rows = records.map((record) => {
     let cpf = '';
+    let phone = '';
     if (record.attending && record.adcMember === false) {
       if (!record.cpfEncrypted) throw new Error('CPF obrigatório ausente no registro.');
       cpf = decryptCpf(record.cpfEncrypted, key, record.participantId);
       if (!isValidCpf(cpf)) throw new Error('CPF descriptografado inválido.');
+      if (record.phoneEncrypted) {
+        phone = decryptPhone(record.phoneEncrypted, key, record.participantId);
+        if (!isValidPhone(phone)) throw new Error('Telefone descriptografado inválido.');
+      }
     }
     return [
       record.name,
       record.attending ? 'Sim' : 'Não',
       record.adcMember === null ? '' : record.adcMember ? 'Sim' : 'Não',
+      phone,
       cpf,
       record.dietaryPreference === null ? '' : dietaryPreferenceLabels[record.dietaryPreference],
     ]
@@ -37,9 +43,10 @@ export function createCsv(records: ExportRecord[], key: Buffer): string {
   });
   return (
     '\uFEFF' +
-    ['Nome;Vai ao churrasco;Sócio do Clube de Campo;CPF;Preferência alimentar', ...rows].join(
-      '\r\n',
-    ) +
+    [
+      'Nome;Vai ao churrasco;Sócio do Clube de Campo;Telefone;CPF;Preferência alimentar',
+      ...rows,
+    ].join('\r\n') +
     '\r\n'
   );
 }
@@ -62,7 +69,7 @@ async function main(): Promise<void> {
     return;
   }
   console.warn(
-    'Atenção: o CSV conterá nomes e CPFs legíveis. Use uma pasta privada, fora do repositório e de pastas sincronizadas.',
+    'Atenção: o CSV conterá nomes, telefones e CPFs legíveis. Use uma pasta privada, fora do repositório e de pastas sincronizadas.',
   );
   try {
     const config = readConfig();
@@ -77,7 +84,8 @@ async function main(): Promise<void> {
       const result = await client.query<ExportRecord>(`
         SELECT participant_id AS "participantId", name, attending,
           adc_member AS "adcMember", cpf_encrypted AS "cpfEncrypted",
-          dietary_preference AS "dietaryPreference"
+          dietary_preference AS "dietaryPreference", phone_encrypted AS "phoneEncrypted",
+          phone_hash AS "phoneHash"
         FROM gtg_rsvps
         ORDER BY name, participant_id
       `);

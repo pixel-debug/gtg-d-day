@@ -18,6 +18,14 @@ export function isValidCpf(value: string): boolean {
   return true;
 }
 
+export function normalizePhone(value: string): string {
+  return value.replace(/[()\s-]/g, '');
+}
+
+export function isValidPhone(value: string): boolean {
+  return /^\d{10,11}$/.test(normalizePhone(value));
+}
+
 const dietaryPreferenceSchema = z.enum(['omnivore', 'vegetarian', 'vegan']);
 export type DietaryPreference = z.infer<typeof dietaryPreferenceSchema>;
 export const dietaryPreferenceLabels: Record<DietaryPreference, string> = {
@@ -38,9 +46,26 @@ export const rsvpInputSchema = z
       .transform(normalizeCpf)
       .refine(isValidCpf, 'Confira o CPF informado.')
       .optional(),
+    phone: z
+      .string()
+      .max(20)
+      .transform(normalizePhone)
+      .refine(isValidPhone, 'Informe o telefone com DDD (10 ou 11 dígitos).')
+      .optional(),
   })
   .strict()
   .superRefine((value, context) => {
+    if (
+      value.attending &&
+      value.adcMember === false &&
+      value.name.split(/\s+/u).filter((part) => /\p{L}/u.test(part)).length < 2
+    ) {
+      context.addIssue({
+        code: 'custom',
+        path: ['name'],
+        message: 'Informe nome e sobrenome.',
+      });
+    }
     if (!value.attending && value.dietaryPreference != null) {
       context.addIssue({
         code: 'custom',
@@ -69,6 +94,13 @@ export const rsvpInputSchema = z
         message: 'CPF é necessário apenas para não sócios que vão ao evento.',
       });
     }
+    if (value.phone !== undefined && (!value.attending || value.adcMember !== false)) {
+      context.addIssue({
+        code: 'custom',
+        path: ['phone'],
+        message: 'Telefone é necessário apenas para não sócios que vão ao evento.',
+      });
+    }
   });
 
 export const savedRsvpSchema = z.object({
@@ -77,6 +109,10 @@ export const savedRsvpSchema = z.object({
   adcMember: z.boolean().nullable(),
   dietaryPreference: dietaryPreferenceSchema.nullable(),
   cpfStored: z.boolean(),
+  phone: z
+    .string()
+    .regex(/^\d{10,11}$/)
+    .nullable(),
 });
 
 export const meSchema = z.object({ rsvp: savedRsvpSchema.nullable() });
