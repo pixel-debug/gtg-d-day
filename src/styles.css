@@ -1,6 +1,5 @@
 :root {
   font-family: 'DM Sans', sans-serif;
-  font-size: 125%;
   color: #252621;
   background: #fafbf8;
   font-synthesis: none;
@@ -89,7 +88,7 @@ fieldset {
   justify-content: space-between;
   align-items: center;
   padding: 8px 5%;
-  font-size: 11.25px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 1.1px;
 }
@@ -114,7 +113,7 @@ fieldset {
   gap: 10px;
   align-items: center;
   font-family: var(--heading);
-  font-size: 32.5px;
+  font-size: 26px;
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.8px;
@@ -126,7 +125,7 @@ fieldset {
 .brand-small {
   display: block;
   margin-top: 4px;
-  font-size: 18.75px;
+  font-size: 15px;
   letter-spacing: -0.3px;
 }
 .header nav {
@@ -134,7 +133,7 @@ fieldset {
   gap: 29px;
   align-items: stretch;
   height: 100%;
-  font-size: 15px;
+  font-size: 12px;
   font-weight: 600;
 }
 .header nav a {
@@ -159,7 +158,7 @@ fieldset {
   right: 0;
 }
 .header-note {
-  font-size: 13.75px;
+  font-size: 11px;
   color: var(--muted);
   display: flex;
   align-items: center;
@@ -195,7 +194,7 @@ fieldset {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 11.25px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 1.45px;
   color: var(--muted);
@@ -205,7 +204,7 @@ fieldset {
 }
 h1 {
   font-family: var(--heading);
-  font-size: clamp(52.5px, 5.875vw, 81.25px);
+  font-size: clamp(42px, 4.7vw, 65px);
   letter-spacing: -2.8px;
   line-height: 1.08;
   margin: 18px 0;
@@ -215,7 +214,7 @@ h2 > span {
   color: var(--accent);
 }
 .intro p {
-  font-size: 17.5px;
+  font-size: 14px;
   color: var(--muted);
   line-height: 1.85;
   max-width: 580px;
@@ -228,7 +227,7 @@ h2 > span {
   display: inline-flex;
   align-items: center;
   gap: 14px;
-  font-size: 15px;
+  font-size: 12px;
   font-weight: 700;
   margin-top: 23px;
 }
@@ -255,16 +254,16 @@ h2 > span {
 }
 .intro-stamp strong {
   font-family: var(--heading);
-  font-size: 30px;
+  font-size: 24px;
   letter-spacing: -0.7px;
 }
 .intro-stamp span {
-  font-size: 10px;
+  font-size: 8px;
   font-weight: 700;
   letter-spacing: 1.4px;
 }
 .intro-stamp small {
-  font-size: 12.5px;
+  font-size: 10px;
   font-style: italic;
 }
 .content-layout {
@@ -283,7 +282,7 @@ h2 > span {
 }
 h2 {
   font-family: var(--heading);
-  font-size: 33.75px;
+  font-size: 27px;
   letter-spacing: -0.8px;
   margin-top: 7px;
 }
@@ -291,7 +290,7 @@ h2 {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 11.25px;
+  font-size: 9px;
   color: var(--green);
   border: 1px solid var(--line);
   border-radius: 20px;
@@ -319,7 +318,7 @@ h2 {
   gap: 6px;
   align-items: center;
   color: #e9edda;
-  font-size: 8.75px;
+  font-size: 7px;
   font-weight: 600;
   letter-spacing: 1px;
   border: 1px solid #e9edda33;
@@ -338,7 +337,7 @@ h2 {
   color: #f4efdf;
 }
 .art-caption > span {
-  font-size: 8.75px;
+  font-size: 7px;
   letter-spacing: 1.6px;
   color: #bbc9ad;
 }
@@ -346,7 +345,7 @@ h2 {
   display: block;
   margin-top: 12px;
   font-family: var(--heading);
-  font-size: clamp(27.5px, 3.25vw, 45px);
+  font-size: clamp(22px, 2.6vw, 36px);
   font-weight: 500;
   letter-spacing: -1px;
   line-height: 1.18;
@@ -366,14 +365,14 @@ h2 {
   justify-content: center;
   align-items: center;
   font-family: var(--heading);
-  font-size: 28.75px;
+  font-size: 23px;
   font-weight: 700;
   outline: 1px dashed #34483688;
   outline-offset: -5px;
 }
 .art-sticker small {
   font-family: 'DM Sans', sans-serif;
-  font-size: 8.75px;
+  font-size: 7px;
   font-weight: 500;
   margin-top: 3px;
 }
@@ -398,7 +397,7 @@ h2 {
   stroke-width: 1.7;
 }
 .detail-card > span {
-  font-size: 10px;
+  font-size: 8px;
   font-weight: 600;
   letter-spacing: 1.2px;
   color: var(--muted);
@@ -406,12 +405,12 @@ h2 {
 }
 .detail-card h3 {
   font-family: var(--heading);
-  font-size: 20px;
+  font-size: 16px;
   letter-spacing: -0.4px;
 }
 .detail-card p,
 .detail-card a {
-  font-size: 12.5px;
+  font-size: 10px;
   color: var(--muted);
   margin-top: 7px;
 }
@@ -436,12 +435,12 @@ h2 {
   margin-top: 2px;
 }
 .meeting-note p {
-  font-size: 13.75px;
+  font-size: 11px;
   line-height: 1.9;
 }
 .meeting-note span {
   color: #697662;
-  font-size: 12.5px;
+  font-size: 10px;
 }
 .location-section {
   padding-top: 34px;
@@ -489,14 +488,14 @@ h2 {
 }
 .map-placeholder > strong {
   font-family: var(--heading);
-  font-size: 22.5px;
+  font-size: 18px;
 }
 .map-placeholder p {
-  font-size: 13.75px;
+  font-size: 11px;
   margin: 4px 0 12px;
 }
 .map-placeholder > small {
-  font-size: 11.25px;
+  font-size: 9px;
   margin-top: 9px;
   color: #4e5949;
   text-align: center;
@@ -506,7 +505,7 @@ h2 {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  font-size: 13.75px;
+  font-size: 11px;
   font-weight: 600;
   padding: 11px 14px;
   border: 1px solid var(--line);
@@ -526,19 +525,19 @@ h2 {
   gap: 12px;
 }
 .map-footer strong {
-  font-size: 15px;
+  font-size: 12px;
   display: block;
 }
 .map-footer span {
   display: block;
-  font-size: 11.25px;
+  font-size: 9px;
   color: var(--muted);
   margin-top: 5px;
   line-height: 1.6;
 }
 .map-footer > a {
   color: var(--green);
-  font-size: 12.5px;
+  font-size: 10px;
   font-weight: 600;
   display: flex;
   gap: 5px;
@@ -562,7 +561,7 @@ h2 {
   margin-top: 3px;
 }
 .reminders p {
-  font-size: 12.5px;
+  font-size: 10px;
   line-height: 1.9;
   color: var(--muted);
 }
@@ -586,15 +585,15 @@ h2 {
   color: var(--accent);
 }
 .panel-eyebrow .eyebrow {
-  font-size: 10px;
+  font-size: 8px;
 }
 .rsvp-panel h2 {
-  font-size: 42.5px;
+  font-size: 34px;
   margin: 10px 0 8px;
 }
 .panel-subtitle {
   color: var(--muted);
-  font-size: 13.75px;
+  font-size: 11px;
 }
 .mini-ticket {
   display: flex;
@@ -616,42 +615,42 @@ h2 {
 }
 .mini-ticket > div strong {
   font-family: var(--heading);
-  font-size: 35px;
+  font-size: 28px;
   line-height: 1;
 }
 .mini-ticket > div span {
-  font-size: 10px;
+  font-size: 8px;
   letter-spacing: 1.6px;
   margin-top: 4px;
   font-weight: 700;
 }
 .mini-ticket p {
-  font-size: 13.75px;
+  font-size: 11px;
   font-weight: 600;
   line-height: 1.8;
   flex: 1;
 }
 .mini-ticket p strong {
   display: block;
-  font-size: 11.25px;
+  font-size: 9px;
   color: var(--muted);
   font-weight: 400;
 }
 .ticket-mark {
   color: var(--green);
   font-family: var(--heading);
-  font-size: 12.5px;
+  font-size: 10px;
   transform: rotate(-10deg);
   text-align: center;
   line-height: 1.5;
   opacity: 0.7;
 }
 .ticket-mark strong {
-  font-size: 10px;
+  font-size: 8px;
 }
 .field-label,
 .question legend {
-  font-size: 13.75px;
+  font-size: 11px;
   font-weight: 600;
   display: block;
   margin-bottom: 10px;
@@ -668,12 +667,12 @@ input:not([type='radio']) {
   padding: 12px;
   background: #fff;
   color: var(--ink);
-  font-size: 15px;
+  font-size: 12px;
   min-height: 44px;
 }
 input::placeholder {
   color: #7d8176;
-  font-size: 13.75px;
+  font-size: 11px;
 }
 input:not([type='radio']):focus {
   border-color: var(--green);
@@ -702,7 +701,7 @@ input:not([type='radio']):focus {
   border: 1px solid #d9ded0;
   border-radius: 5px;
   background: #fff;
-  font-size: 12.5px;
+  font-size: 10px;
   min-height: 45px;
 }
 .choice input {
@@ -723,12 +722,12 @@ input:not([type='radio']):focus {
 }
 .choice strong {
   display: block;
-  font-size: 13.75px;
+  font-size: 11px;
   font-weight: 600;
 }
 .choice small {
   display: block;
-  font-size: 11.25px;
+  font-size: 9px;
   margin-top: 5px;
   color: var(--muted);
 }
@@ -749,7 +748,7 @@ input:not([type='radio']):focus {
   margin-top: 22px;
 }
 .field-help {
-  font-size: 11.25px;
+  font-size: 9px;
   color: var(--muted);
   margin-top: 8px;
   line-height: 1.75;
@@ -766,14 +765,14 @@ input:not([type='radio']):focus {
   background: var(--accent);
   color: white;
   border-radius: 5px;
-  font-size: 15px;
+  font-size: 12px;
   font-weight: 600;
 }
 .submit-button:hover:not(:disabled) {
   background: #1b438c;
 }
 .save-note {
-  font-size: 11.25px;
+  font-size: 9px;
   color: var(--muted);
   text-align: center;
   margin-top: 10px;
@@ -793,12 +792,12 @@ input:not([type='radio']):focus {
   margin-top: 2px;
 }
 .privacy-note p {
-  font-size: 11.25px;
+  font-size: 9px;
   line-height: 1.8;
 }
 .panel-quote {
   font-family: var(--heading);
-  font-size: 15px;
+  font-size: 12px;
   color: #757f6c;
   line-height: 1.8;
   margin-top: 23px;
@@ -821,11 +820,11 @@ input:not([type='radio']):focus {
 }
 .confirmation h3 {
   font-family: var(--heading);
-  font-size: 30px;
+  font-size: 24px;
   margin: 16px 0 10px;
 }
 .confirmation p {
-  font-size: 15px;
+  font-size: 12px;
   line-height: 1.8;
   color: var(--muted);
   margin-bottom: 20px;
@@ -834,7 +833,7 @@ input:not([type='radio']):focus {
   color: #9c2630;
   background: #fceceb;
   padding: 12px;
-  font-size: 13.75px;
+  font-size: 11px;
   line-height: 1.7;
   border-radius: 5px;
   margin-top: 15px;
@@ -847,7 +846,7 @@ input:not([type='radio']):focus {
   background: transparent;
   color: inherit;
   text-decoration: underline;
-  font-size: 13.75px;
+  font-size: 11px;
   padding: 9px 0 0;
 }
 .loading {
@@ -855,7 +854,7 @@ input:not([type='radio']):focus {
   align-items: center;
   gap: 9px;
   padding: 15px 0;
-  font-size: 15px;
+  font-size: 12px;
   color: var(--muted);
 }
 .spin {
@@ -866,13 +865,13 @@ input:not([type='radio']):focus {
   padding: 28px 0 34px;
 }
 .closing > span {
-  font-size: 10px;
+  font-size: 8px;
   letter-spacing: 1.6px;
   color: var(--muted);
 }
 .closing p {
   font-family: var(--heading);
-  font-size: 26.25px;
+  font-size: 21px;
   letter-spacing: -0.4px;
   margin-top: 9px;
   display: flex;
@@ -897,7 +896,7 @@ footer {
   padding: 25px 0 30px;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 12.5px;
+  font-size: 10px;
 }
 .footer-brand {
   display: flex;
@@ -906,7 +905,7 @@ footer {
   font-family: var(--heading);
   font-weight: 700;
   color: var(--ink);
-  font-size: 16.25px;
+  font-size: 13px;
 }
 .footer-brand svg,
 footer > span:last-child span {
@@ -942,7 +941,7 @@ footer > span:last-child span {
     padding: 15px 10px;
   }
   .detail-card h3 {
-    font-size: 17.5px;
+    font-size: 14px;
   }
   .barbecue-art > img {
     min-height: 290px;
@@ -953,16 +952,16 @@ footer > span:last-child span {
     bottom: 27px;
   }
   .art-caption strong {
-    font-size: 32.5px;
+    font-size: 26px;
   }
   .art-label {
     left: 18px;
-    font-size: 7.5px;
+    font-size: 6px;
   }
   .art-sticker {
     width: 62px;
     height: 62px;
-    font-size: 23.75px;
+    font-size: 19px;
   }
 }
 @media (max-width: 800px) {
@@ -982,14 +981,14 @@ footer > span:last-child span {
     margin-right: 5px;
   }
   .intro-stamp strong {
-    font-size: 25px;
+    font-size: 20px;
   }
   .intro-stamp svg {
     width: 24px;
     height: 24px;
   }
   .intro-stamp small {
-    font-size: 11.25px;
+    font-size: 9px;
   }
   .intro p {
     max-width: 420px;
@@ -998,44 +997,44 @@ footer > span:last-child span {
     min-height: 0;
   }
   .art-caption strong {
-    font-size: 40px;
+    font-size: 32px;
   }
   .detail-card {
     padding: 20px 16px;
   }
   .detail-card h3 {
-    font-size: 21.25px;
+    font-size: 17px;
   }
   .field-label,
   .question legend,
   .choice strong,
   .submit-button {
-    font-size: 16.25px;
+    font-size: 13px;
   }
   .choice {
-    font-size: 15px;
+    font-size: 12px;
     padding: 15px;
   }
   .choice small,
   .field-help,
   .privacy-note p,
   .save-note {
-    font-size: 13.75px;
+    font-size: 11px;
   }
   .panel-subtitle {
-    font-size: 15px;
+    font-size: 12px;
   }
   input:not([type='radio']) {
-    font-size: 20px;
+    font-size: 16px;
   }
   input::placeholder {
-    font-size: 15px;
+    font-size: 12px;
   }
 }
 @media (max-width: 520px) {
   .announcement {
     justify-content: center;
-    font-size: 8.75px;
+    font-size: 7px;
     letter-spacing: 0.8px;
     min-height: 28px;
   }
@@ -1047,18 +1046,18 @@ footer > span:last-child span {
     gap: 10px;
   }
   .brand {
-    font-size: 28.75px;
+    font-size: 23px;
     gap: 5px;
   }
   .brand > svg {
     width: 26px;
   }
   .brand-small {
-    font-size: 16.25px;
+    font-size: 13px;
   }
   .header nav {
     gap: 16px;
-    font-size: 12.5px;
+    font-size: 10px;
   }
   .header nav a:first-child {
     display: none;
@@ -1077,17 +1076,17 @@ footer > span:last-child span {
     width: 100%;
   }
   .intro .eyebrow {
-    font-size: 8.75px;
+    font-size: 7px;
     letter-spacing: 0.9px;
   }
   h1 {
-    font-size: clamp(45px, 10.625vw, 55px);
+    font-size: clamp(36px, 8.5vw, 44px);
     letter-spacing: -1.9px;
     max-width: 300px;
     margin-top: 23px;
   }
   .intro p {
-    font-size: 15px;
+    font-size: 12px;
     line-height: 1.85;
     padding-right: 5px;
   }
@@ -1102,11 +1101,11 @@ footer > span:last-child span {
     margin: 0;
   }
   .intro-stamp strong {
-    font-size: 16.25px;
+    font-size: 13px;
     letter-spacing: -0.5px;
   }
   .intro-stamp span {
-    font-size: 6.25px;
+    font-size: 5px;
     letter-spacing: 0.6px;
   }
   .intro-stamp svg {
@@ -1114,16 +1113,16 @@ footer > span:last-child span {
     height: 16px;
   }
   .intro-stamp small {
-    font-size: 7.5px;
+    font-size: 6px;
   }
   .content-layout {
     padding-top: 26px;
   }
   h2 {
-    font-size: 31.25px;
+    font-size: 25px;
   }
   .eyebrow {
-    font-size: 10px;
+    font-size: 8px;
     letter-spacing: 1px;
   }
   .barbecue-art > img {
@@ -1133,7 +1132,7 @@ footer > span:last-child span {
   .art-label {
     left: 16px;
     top: 16px;
-    font-size: 6.25px;
+    font-size: 5px;
     letter-spacing: 0.6px;
   }
   .art-caption {
@@ -1142,20 +1141,20 @@ footer > span:last-child span {
     text-shadow: 0 2px 12px #173326;
   }
   .art-caption strong {
-    font-size: 28.75px;
+    font-size: 23px;
   }
   .art-caption > span {
-    font-size: 6.25px;
+    font-size: 5px;
   }
   .art-sticker {
     width: 54px;
     height: 54px;
     right: 13px;
     top: 14px;
-    font-size: 20px;
+    font-size: 16px;
   }
   .art-sticker small {
-    font-size: 6.25px;
+    font-size: 5px;
   }
   .details-grid {
     gap: 7px;
@@ -1168,32 +1167,32 @@ footer > span:last-child span {
     margin-bottom: 12px;
   }
   .detail-card h3 {
-    font-size: 16.25px;
+    font-size: 13px;
     letter-spacing: -0.5px;
   }
   .detail-card p,
   .detail-card a {
-    font-size: 11.25px;
+    font-size: 9px;
     line-height: 1.5;
   }
   .detail-card > span {
-    font-size: 8.75px;
+    font-size: 7px;
   }
   .meeting-note {
     padding: 14px;
     gap: 10px;
   }
   .meeting-note p {
-    font-size: 12.5px;
+    font-size: 10px;
   }
   .map-footer {
     padding: 14px;
   }
   .map-footer > a {
-    font-size: 11.25px;
+    font-size: 9px;
   }
   .map-footer span {
-    font-size: 10px;
+    font-size: 8px;
     max-width: 195px;
   }
   .reminders {
@@ -1201,27 +1200,27 @@ footer > span:last-child span {
     grid-template-columns: 1fr;
   }
   .reminders p {
-    font-size: 13.75px;
+    font-size: 11px;
   }
   .rsvp-panel {
     padding: 22px 16px;
   }
   .choice {
     padding: 13px 10px;
-    font-size: 13.75px;
+    font-size: 11px;
   }
   .choice strong {
-    font-size: 15px;
+    font-size: 12px;
   }
   .choice small {
-    font-size: 12.5px;
+    font-size: 10px;
   }
   .closing p {
-    font-size: 21.25px;
+    font-size: 17px;
   }
   footer {
     flex-wrap: wrap;
-    font-size: 11.25px;
+    font-size: 9px;
     gap: 16px;
   }
   footer > span:nth-child(2) {
@@ -1240,17 +1239,17 @@ footer > span:last-child span {
     display: none;
   }
   .intro .eyebrow {
-    font-size: 7.5px;
+    font-size: 6px;
   }
   h1 {
-    font-size: 41.25px;
+    font-size: 33px;
   }
   .detail-card h3 {
-    font-size: 13.75px;
+    font-size: 11px;
   }
   .header nav {
     gap: 10px;
-    font-size: 11.25px;
+    font-size: 9px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
