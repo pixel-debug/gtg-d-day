@@ -1,3 +1,4 @@
+import { timingSafeEqual } from 'node:crypto';
 import { writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -9,6 +10,66 @@ import type { RsvpRecord } from './rsvp.ts';
 
 export interface ExportRecord extends RsvpRecord {
   participantId: string;
+}
+
+export function exportPasswordMatches(password: string, expected: string): boolean {
+  const passwordBytes = Buffer.from(password);
+  const expectedBytes = Buffer.from(expected);
+  return (
+    expectedBytes.length >= 32 &&
+    passwordBytes.length === expectedBytes.length &&
+    timingSafeEqual(passwordBytes, expectedBytes)
+  );
+}
+
+function promptForExportPassword(): Promise<string | null> {
+  const input = process.stdin;
+  const output = process.stdout;
+  if (!input.isTTY || !output.isTTY || typeof input.setRawMode !== 'function') {
+    throw new Error('A senha deve ser digitada em um terminal interativo.');
+  }
+
+  return new Promise((resolve) => {
+    let password = '';
+    const finish = (result: string | null) => {
+      input.off('data', onData);
+      input.off('end', onEnd);
+      input.setRawMode(false);
+      input.pause();
+      output.write('\n');
+      resolve(result);
+    };
+    const onEnd = () => finish(null);
+    const onData = (chunk: Buffer | string) => {
+      for (const character of chunk.toString()) {
+        if (character === '\u0003' || character === '\u0004') {
+          finish(null);
+          return;
+        }
+        if (character === '\r' || character === '\n') {
+          finish(password);
+          return;
+        }
+        if (character === '\u007f' || character === '\b') {
+          if (password.length > 0) {
+            password = password.slice(0, -1);
+            output.write('\b \b');
+          }
+          continue;
+        }
+        if (character >= ' ' && character <= '~') {
+          password += character;
+          output.write('*');
+        }
+      }
+    };
+
+    output.write('Senha para exportar CPFs: ');
+    input.setRawMode(true);
+    input.resume();
+    input.on('data', onData);
+    input.once('end', onEnd);
+  });
 }
 
 function csvCell(value: string): string {
@@ -68,6 +129,35 @@ async function main(): Promise<void> {
     process.exitCode = 1;
     return;
   }
+  const expectedPassword = process.env.CPF_EXPORT_PASSWORD;
+  if (!expectedPassword || Buffer.byteLength(expectedPassword) < 32) {
+    console.error(
+      'Configure CPF_EXPORT_PASSWORD no .env com pelo menos 32 caracteres. Consulte o README para gerar uma senha segura.',
+    );
+    process.exitCode = 1;
+    return;
+  }
+  let enteredPassword: string | null;
+  try {
+    enteredPassword = await promptForExportPassword();
+  } catch (error: unknown) {
+    console.error(
+      error instanceof Error ? error.message : 'Não foi possível solicitar a senha no terminal.',
+    );
+    process.exitCode = 1;
+    return;
+  }
+  if (enteredPassword === null) {
+    console.error('Exportação cancelada.');
+    process.exitCode = 1;
+    return;
+  }
+  if (!exportPasswordMatches(enteredPassword, expectedPassword)) {
+    console.error('Senha incorreta. Exportação cancelada.');
+    process.exitCode = 1;
+    return;
+  }
+
   console.warn(
     'Atenção: o CSV conterá nomes, telefones e CPFs legíveis. Use uma pasta privada, fora do repositório e de pastas sincronizadas.',
   );

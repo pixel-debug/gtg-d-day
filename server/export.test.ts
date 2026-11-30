@@ -5,12 +5,13 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { encryptCpf, encryptPhone, phoneFingerprint } from './crypto.ts';
-import { createCsv, writeCsv, type ExportRecord } from './export.ts';
+import { createCsv, exportPasswordMatches, writeCsv, type ExportRecord } from './export.ts';
 
 const key = randomBytes(32);
 const participantId = 'export-fixture';
 const cpf = '01234567890';
 const phone = '11912345678';
+const exportPassword = randomBytes(32).toString('base64url');
 const record: ExportRecord = {
   participantId,
   name: 'Pessoa "Teste"; Exemplo',
@@ -21,6 +22,12 @@ const record: ExportRecord = {
   phoneEncrypted: encryptPhone(phone, key, participantId),
   phoneHash: phoneFingerprint(phone, key),
 };
+
+test('export password requires a sufficiently long exact match', () => {
+  assert.equal(exportPasswordMatches(exportPassword, exportPassword), true);
+  assert.equal(exportPasswordMatches('wrong-password', exportPassword), false);
+  assert.equal(exportPasswordMatches(exportPassword, 'short'), false);
+});
 
 test('CSV decrypts non-member CPF, escapes names and omits internal fields', () => {
   const csv = createCsv(

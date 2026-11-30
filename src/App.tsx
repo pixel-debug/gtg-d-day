@@ -123,7 +123,7 @@ export default function App() {
                   <Clock3 size={20} />
                   <span>QUE HORAS</span>
                   <h3>Das 13h às 17h</h3>
-                  <p>A tarde é da GTG.</p>
+                  <p>A tarde é da GTG, não precisam voltar aos seus postos de trabalho.</p>
                 </article>
                 <article className="detail-card">
                   <MapPin size={20} />
@@ -151,6 +151,7 @@ export default function App() {
                   <h2 id="location-title">
                     Nos vemos no Clube de Campo<span>.</span>
                   </h2>
+                  <span className="eyebrow">Reservamos o quiosque 18, próximo às quadras de tênis.</span>
                 </div>
                 <MapPin className="section-icon" size={24} />
               </div>

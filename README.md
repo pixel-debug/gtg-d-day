@@ -57,6 +57,12 @@ Com acesso ao banco e à mesma chave usada para gravar os CPFs:
 npm run export:rsvps -- --output "C:\pasta-protegida\presencas.csv"
 ```
 
+Antes de executar, configure `CPF_EXPORT_PASSWORD` no `.env` com uma senha
+aleatória de pelo menos 32 caracteres. Gere-a com
+`node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"`.
+O comando solicitará a senha no terminal sem exibi-la; ela não deve ser passada
+como argumento nem compartilhada. O IP não é usado como senha.
+
 A pasta deve existir e o arquivo não pode existir. O CSV inclui nomes, respostas,
 telefones e CPFs; não é criptografado e deve ser salvo em uma pasta privada,
 fora de pastas sincronizadas.
