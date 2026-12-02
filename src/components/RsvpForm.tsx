@@ -236,7 +236,7 @@ export function RsvpForm() {
             {attending === true && (
               <fieldset className="question">
                 <legend>
-                  Você é sócio do Clube de Campo? <span>*</span>
+                  Você é sócio do ADC Clube de Campo? <span>*</span>
                 </legend>
                 <div className="choice-row membership">
                   <label className={`choice ${adcMember === true ? 'selected' : ''}`}>
